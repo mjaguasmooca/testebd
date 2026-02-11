@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MJ Águas - A Melhor Água da Região</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Water+Brush&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" href="images/logoico.ico" type="image/x-icon">
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+
+<!-- Assistente Virtual Maryane (Maju) -->
+<div class="assistente" id="assistente">
+    <div class="assistente-conteudo">
+        <button class="fechar-assistente" onclick="fecharAssistente()"><i class="fas fa-times"></i></button>
+        <img src="images/maju.jpeg" alt="Maju - MJ Águas" class="avatar">
+        <div class="balao-chat">
+            <p>Olá, eu sou a Maju! 💧<br>Precisa de ajuda com seu pedido? Me chama no ZAP</p>
+            <a href="https://wa.me/5511997585578?text=Ol%C3%A1%2C%20Maju!%20Preciso%20de%20ajuda%20com%20meu%20pedido%20de%20%C3%A1gua." target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> Falar com a Maju
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Botão flutuante -->
+<button class="btn-abrir-assistente" id="btnAbrirAssistente" onclick="abrirAssistente()">
+    <img src="images/maju.jpeg" alt="Maryane">
+</button>
+
+    <!-- Capa -->
+    <div class="header" id="header">
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+        <img src="images/logomj.png" alt="MJ Águas">
+        <p class="header-slogan">Hidrate-se com qualidade!</p>
+        <button class="catalog-button" onclick="showInicio()">
+            <i class="fas fa-bottle-water"></i> Explorar Águas
+        </button>
+        <!-- Status de Aberto/Fechado -->
+        <div id="status-operacao" style="position: absolute; top: 20px; left: 20px; z-index: 10;">
+            <button class="status-button">
+                <span class="status-dot"></span>
+                <span class="status-text"></span>
+            </button>
+        </div>
+        <div class="informacoes" id="informacoes">
+            <p><i class="fas fa-clock"></i> Horário de Funcionamento: 09:00 - 18:00</p>
+            <p><i class="fas fa-motorcycle"></i> Entrega Rápida, atendimento de qualidade!</p>
+        </div>
+        <!-- Rodapé da Capa -->
+        <footer class="footer-capa">
+            Desenvolvido por Ismael Rocha © <span id="current-year"></span>
+        </footer>
+    </div>
+
+
+
+    <!-- Página Inicial -->
+    <div class="inicio" id="inicio" style="display: none;">
+        <!-- Menu de Categorias -->
+        <div class="categorias" id="categorias">
+            <button class="categoria-button" onclick="showInicio()" title="Início">
+                <i class="fas fa-home"></i>
+            </button>
+            <button class="categoria-button" onclick="filterProducts('Galão Completo')" title="Galão Completo">
+                <i class="fas fa-wine-bottle"></i>
+            </button>
+            <button class="categoria-button" onclick="filterProducts('Água Gelada')" title="Água Gelada">
+                <i class="fas fa-temperature-low"></i>
+            </button>
+            <button class="categoria-button" onclick="filterProducts('Fardos')" title="Fardos">
+                <i class="fas fa-water"></i>
+            </button>
+            <button class="categoria-button" onclick="showCartPage()" title="Carrinho">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </button>
+        </div>
+
+        <!-- Produtos -->
+        <div class="destaque" id="destaque">
+            <!-- Seção do título da categoria -->
+            <div class="categoria-header" id="categoria-header" style="display: none;">
+                <h1 id="categoria-titulo"></h1>
+                <!-- Espaço reservado para futuras subcategorias -->
+                <div class="subcategorias-container" id="subcategorias-container">
+                    <!-- Subcategorias serão adicionadas aqui futuramente -->
+                </div>
+            </div>
+            
+            <!-- Título de boas-vindas (apenas para página inicial) -->
+            <h1 id="titulo-boas-vindas">Bem-vindo(a) á MJ Águas!</h1>
+            
+            <!-- Grid de produtos -->
+            <div class="grid" id="produtos-destaque"></div>
+        </div>
+    </div>
+
+    <!-- Página do Carrinho -->
+    <div class="cart-page" id="cartPage" style="display: none;">
+        <div class="cart-header">
+            <button class="back-button" onclick="backToCatalog()">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <h1>Seu Carrinho</h1>
+        </div>
+        
+        <div class="cart-content">
+            <div id="cartItemsContainer" class="cart-items-container">
+                <!-- Itens serão inseridos aqui via JavaScript -->
+            </div>
+            
+            <div class="order-summary">
+                <h3>Resumo do Pedido</h3>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">R$ 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Entrega</span>
+                        <span id="cartDelivery">Grátis</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="cartTotalPrice">R$ 0.00</span>
+                    </div>
+                </div>
+                
+                <!-- Mensagem de Frete -->
+                <div class="frete-info-section">
+                    <p style="color: #0066cc; font-weight: bold; margin: 20px 0;">💳 Frete: Será confirmado conforme distância</p>
+                </div>
+
+                <!-- Cupom -->
+                <div class="coupon-section">
+                    <div id="couponApplied" style="display: none;">
+                        <span id="appliedCouponText"></span>
+                        <button class="remove-coupon" onclick="removerCupom()">Remover</button>
+                    </div>
+                    <div id="couponInputSection">
+                        <input type="text" id="couponCode" placeholder="Código do cupom">
+                        <button onclick="aplicarCupom()">Aplicar</button>
+                    </div>
+                </div>
+                
+                <!-- Botão Finalizar -->
+                <button class="checkout-button" onclick="proceedToCheckout()">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página de Checkout -->
+    <div class="checkout-page" id="checkoutPage" style="display: none;">
+        <div class="checkout-header">
+            <button class="back-button" onclick="backToCart()">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <h1>Finalizar Pedido</h1>
+        </div>
+        
+        <div class="checkout-steps">
+            <div class="step active" id="step1">1. Informações</div>
+            <div class="step" id="step2">2. Pagamento</div>
+            <div class="step" id="step3">3. Confirmação</div>
+        </div>
+        
+        <div class="checkout-content">
+            <!-- Seção de Login (Aparece primeiro) -->
+            <div class="checkout-section active" id="checkoutLoginSection">
+                <h2>Bem-vindo ao Checkout</h2>
+                <p style="text-align: center; margin-bottom: 20px; color: #666;">Você já tem uma conta conosco?</p>
+                
+                <div class="checkout-login-tabs">
+                    <button class="tab-button active" onclick="mudarAbaCheckout('login')">Fazer Login</button>
+                    <button class="tab-button" onclick="mudarAbaCheckout('registrar')">Criar Conta</button>
+                </div>
+                
+                <!-- Aba Login -->
+                <div id="tab-checkout-login" style="display: block;">
+                    <input type="email" id="loginEmailCheckout" placeholder="Seu email" class="input-field">
+                    <input type="password" id="loginSenhaCheckout" placeholder="Sua senha" class="input-field">
+                    <button onclick="fazerLoginCheckout()" class="btn-primary">Entrar</button>
+                </div>
+                
+                <!-- Aba Registrar -->
+                <div id="tab-checkout-registrar" style="display: none;">
+                    <input type="text" id="registroNomeCheckout" placeholder="Seu nome" class="input-field">
+                    <input type="email" id="registroEmailCheckout" placeholder="Seu email" class="input-field">
+                    <input type="tel" id="registroTelefoneCheckout" placeholder="Seu telefone" class="input-field">
+                    <input type="password" id="registroSenhaCheckout" placeholder="Crie uma senha" class="input-field">
+                    <input type="password" id="registroSenhaConfirmCheckout" placeholder="Confirme a senha" class="input-field">
+                    <button onclick="registrarUsuarioCheckout()" class="btn-primary">Criar Conta</button>
+                </div>
+                
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center;">
+                    <button onclick="continuarSemLogin()" class="btn-secondary">Continuar sem Login</button>
+                </div>
+            </div>
+            
+            <!-- Seção de Informações -->
+            <div class="checkout-section" id="checkoutInfoSection" style="display: none;">
+                <h2>Informações do Cliente</h2>
+                <div class="form-group">
+                    <label for="checkoutName">Nome Completo*</label>
+                    <input type="text" id="checkoutName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="checkoutPhone">Telefone*</label>
+                    <input type="tel" id="checkoutPhone" required>
+                </div>
+                
+                <!-- NOVO: Campo de agendamento opcional -->
+                <div class="form-group">
+                    <label for="checkoutSchedule">Agendar Pedido (Opcional)</label>
+                    <input type="datetime-local" id="checkoutSchedule" onchange="validateScheduleTime()">
+                    <small id="scheduleError" style="color: #ff4444; display: none;">Agendamentos disponíveis de 9:30 às 17:30</small>
+                </div>
+                
+                <!-- NOVO: Pergunta sobre primeira compra -->
+                <div class="form-group">
+                    <label>É sua primeira vez comprando com a gente?*</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="firstTimeSim" name="firstTime" value="sim" onchange="toggleGalaoValidity()">
+                            <label for="firstTimeSim">Sim</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="firstTimeNao" name="firstTime" value="nao" onchange="toggleGalaoValidity()">
+                            <label for="firstTimeNao">Não</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NOVO: Campo de data de validade (aparece apenas se primeira compra = sim) -->
+                <div class="form-group" id="galaoValidityGroup" style="display: none;">
+                    <label for="galaoValidity">Data de Validade do seu Galão*</label>
+                    <input type="date" id="galaoValidity" required>
+                    <small>Usaremos essa informação para enviar um galão equivalente</small>
+                </div>
+                
+                <h2>Método de Entrega</h2>
+                <div class="delivery-options">
+                    <div class="delivery-option" onclick="selectDeliveryOption('delivery')">
+                        <input type="radio" id="checkoutDelivery" name="deliveryMethod" value="delivery">
+                        <label for="checkoutDelivery">
+                            <i class="fas fa-motorcycle"></i>
+                            <span>Entrega em Casa</span>
+                        </label>
+                    </div>
+                    
+                    <div class="delivery-option" onclick="selectDeliveryOption('pickup')">
+                        <input type="radio" id="checkoutPickup" name="deliveryMethod" value="pickup">
+                        <label for="checkoutPickup">
+                            <i class="fas fa-store"></i>
+                            <span>Retirar no Local</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="address-section" id="addressSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="checkoutAddress">Endereço Completo*</label>
+                        <input type="text" id="checkoutAddress" placeholder="Rua, número, bairro, complemento">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkoutNotes">Observações</label>
+                        <textarea id="checkoutNotes" placeholder="Bater na porta, tocar campainha, etc..."></textarea>
+                    </div>
+                </div>
+                
+                <button class="next-button" onclick="nextStep('payment')">Continuar para Pagamento</button>
+            </div>
+            
+            <!-- Seção de Pagamento -->
+            <div class="checkout-section" id="paymentSection">
+                <h2>Método de Pagamento</h2>
+                
+                <div class="payment-options">
+                    <div class="payment-option" onclick="selectPaymentMethod('pix')">
+                        <input type="radio" id="paymentPix" name="paymentMethod" value="pix">
+                        <label for="paymentPix">
+                            <i class="fas fa-qrcode"></i>
+                            <span>Pix</span>
+                        </label>
+                    </div>
+                    
+                    <div class="payment-option" onclick="selectPaymentMethod('card')">
+                        <input type="radio" id="paymentCard" name="paymentMethod" value="card">
+                        <label for="paymentCard">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Cartão</span>
+                        </label>
+                    </div>
+                    
+                    <div class="payment-option" onclick="selectPaymentMethod('cash')">
+                        <input type="radio" id="paymentCash" name="paymentMethod" value="cash">
+                        <label for="paymentCash">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Dinheiro</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Seção de Troco -->
+                <div class="cash-change-section" id="cashChangeSection" style="display: none;">
+                    <h3>Precisa de troco?</h3>
+                    <div class="change-options">
+                        <div class="change-option" onclick="selectChangeOption('yes')">
+                            <input type="radio" id="changeYes" name="changeOption" value="yes">
+                            <label for="changeYes">Sim</label>
+                        </div>
+                        
+                        <div class="change-option" onclick="selectChangeOption('no')">
+                            <input type="radio" id="changeNo" name="changeOption" value="no">
+                            <label for="changeNo">Não</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="cashAmountGroup" style="display: none;">
+                        <label for="cashAmount">Valor em dinheiro*</label>
+                        <input type="number" id="cashAmount" placeholder="Informe o valor que irá pagar">
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="back-button" onclick="prevStep('info')">Voltar</button>
+                    <button class="next-button" onclick="nextStep('confirm')">Continuar</button>
+                </div>
+            </div>
+            
+            <!-- Seção de Confirmação -->
+            <div class="checkout-section" id="confirmSection">
+                <h2>Confirmação do Pedido</h2>
+                
+                <div class="order-review">
+                    <div class="review-section">
+                        <h3>Informações</h3>
+                        <p id="reviewName"></p>
+                        <p id="reviewPhone"></p>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h3>Informações</h3>
+                        <p id="reviewName"></p>
+                        <p id="reviewPhone"></p>
+                        <p id="reviewSchedule"></p>
+                        <p id="reviewFirstTime"></p>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h3>Pagamento</h3>
+                        <p id="reviewPayment"></p>
+                        <p id="reviewChange"></p>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h3>Itens do Pedido</h3>
+                        <div id="reviewItems"></div>
+                        <div class="review-total">
+                            <p>Total: <span id="reviewTotal"></span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="back-button" onclick="prevStep('payment')">Voltar</button>
+                    <button class="confirm-button" onclick="confirmOrder()">Confirmar Pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmação -->
+    <div class="order-confirmation" id="orderConfirmation" style="display: none;">
+        <h1>Pedido Finalizado!</h1>
+        <div class="confirmation-text">
+            <p class="confirmation-message">Estamos organizando seu pedido e logo ele sairá para entrega! 💧</p>
+            <p class="confirmation-time">Em aproximadamente 30 a 40 minutos ele chegará até você.<br>Obrigado pela preferência!</p>
+        </div>
+        <div class="social-media">
+            <p class="follow-us">Siga-nos:</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/mjaguasmooca" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/5511997585578" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+        <button onclick="window.location.href='index.html'">Voltar ao Início</button>
+    </div>
+
+    <!-- Firebase -->
+    <script type="module">
+      // Import Firebase SDKs
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+      import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+      import { getFirestore, collection, addDoc, query, where, getDocs, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDyO0fO3o2nq0IjXR46XRIos15N00DcTX8",
+        authDomain: "clientes-aguas.firebaseapp.com",
+        projectId: "clientes-aguas",
+        storageBucket: "clientes-aguas.firebasestorage.app",
+        messagingSenderId: "1000776705355",
+        appId: "1:1000776705355:web:216f3fc3385781ad4cb4ce",
+        measurementId: "G-81E7CB2X5T"
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      import { sendPasswordResetEmail, deleteUser } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+      import { deleteDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+      
+      // Exportar para usar no script.js
+      window.firebase = { auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, collection, addDoc, query, where, getDocs, doc, getDoc, setDoc, sendPasswordResetEmail, deleteDoc, deleteUser };
+    </script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="auth-simples.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
